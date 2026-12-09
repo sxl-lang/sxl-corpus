@@ -1,0 +1,4 @@
+{id:"ORD-1",currency:USD,lines:@table(sku,quantity,unitCents)[
+"SKU-1"|2|1200
+"SKU-2"|1|800
+]}

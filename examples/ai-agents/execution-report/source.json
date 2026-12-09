@@ -1,0 +1,15 @@
+{
+  "runId": "run-01",
+  "steps": [
+    {
+      "name": "read",
+      "ok": true,
+      "error": null
+    },
+    {
+      "name": "validate",
+      "ok": false,
+      "error": "Missing field"
+    }
+  ]
+}

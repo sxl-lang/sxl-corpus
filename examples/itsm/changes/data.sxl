@@ -1,0 +1,4 @@
+{window:"2026-12-10T02:00:00Z",changes:@table(id,approved,risk)[
+"CH-1"|true|low
+"CH-2"|false|high
+]}

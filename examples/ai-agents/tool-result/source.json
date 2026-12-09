@@ -1,0 +1,14 @@
+{
+  "tool": "lookup",
+  "ok": true,
+  "results": [
+    {
+      "id": "doc1",
+      "score": 0.95
+    },
+    {
+      "id": "doc2",
+      "score": 0.72
+    }
+  ]
+}

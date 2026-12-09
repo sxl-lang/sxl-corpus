@@ -1,0 +1,12 @@
+[
+  {
+    "id": "L1",
+    "bankId": "B1",
+    "matched": true
+  },
+  {
+    "id": "L2",
+    "bankId": null,
+    "matched": false
+  }
+]

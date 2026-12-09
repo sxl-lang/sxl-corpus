@@ -1,0 +1,9 @@
+{
+  "id": "expenses",
+  "domain": "finance",
+  "specVersion": "0.2",
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic example; AI-assisted; no live or personal data",
+  "question": "Which category has the larger expense?",
+  "answer": "travel"
+}

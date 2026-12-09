@@ -1,0 +1,14 @@
+[
+  {
+    "id": "INC-101",
+    "priority": 1,
+    "state": "open",
+    "summary": "Payment unavailable"
+  },
+  {
+    "id": "INC-102",
+    "priority": 3,
+    "state": "resolved",
+    "summary": "Printer offline"
+  }
+]

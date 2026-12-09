@@ -1,0 +1,12 @@
+[
+  {
+    "id": "TX-1",
+    "amountCents": 12500,
+    "currency": "USD"
+  },
+  {
+    "id": "TX-2",
+    "amountCents": -2500,
+    "currency": "USD"
+  }
+]

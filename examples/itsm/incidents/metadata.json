@@ -1,0 +1,9 @@
+{
+  "id": "incidents",
+  "domain": "itsm",
+  "specVersion": "0.2",
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic example; AI-assisted; no live or personal data",
+  "question": "Which incident is priority 1?",
+  "answer": "INC-101"
+}

@@ -1,0 +1,4 @@
+@table(id,amountCents,currency)[
+"TX-1"|12500|USD
+"TX-2"|-2500|USD
+]

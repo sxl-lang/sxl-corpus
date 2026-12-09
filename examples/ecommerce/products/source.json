@@ -1,0 +1,12 @@
+[
+  {
+    "sku": "SKU-1",
+    "name": "Café mug",
+    "priceCents": 1200
+  },
+  {
+    "sku": "SKU-2",
+    "name": "Tea | infuser",
+    "priceCents": 800
+  }
+]

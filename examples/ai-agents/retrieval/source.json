@@ -1,0 +1,12 @@
+[
+  {
+    "id": "r1",
+    "text": "Inventory counts are daily.",
+    "source": "manual"
+  },
+  {
+    "id": "r2",
+    "text": "Returns require a receipt.",
+    "source": "policy"
+  }
+]

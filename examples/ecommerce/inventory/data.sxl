@@ -1,0 +1,4 @@
+@table(sku,available,reorderPoint)[
+"SKU-1"|0|5
+"SKU-2"|12|4
+]

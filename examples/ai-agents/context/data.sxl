@@ -1,0 +1,3 @@
+{session:demo,facts:{locale:"en-US",timezone:null},messages:@table(role,text)[
+user|"Summarize inventory."
+]}

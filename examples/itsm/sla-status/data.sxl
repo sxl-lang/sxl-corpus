@@ -1,0 +1,4 @@
+@table(id,targetMinutes,elapsedMinutes)[
+"INC-201"|60|75
+"INC-202"|120|40
+]

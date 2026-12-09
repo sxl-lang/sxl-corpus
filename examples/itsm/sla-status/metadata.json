@@ -1,0 +1,9 @@
+{
+  "id": "sla-status",
+  "domain": "itsm",
+  "specVersion": "0.2",
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic example; AI-assisted; no live or personal data",
+  "question": "Which incident exceeds its target?",
+  "answer": "INC-201"
+}

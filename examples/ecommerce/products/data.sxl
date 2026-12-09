@@ -1,0 +1,4 @@
+@table(sku,name,priceCents)[
+"SKU-1"|"Café mug"|1200
+"SKU-2"|"Tea | infuser"|800
+]

@@ -1,0 +1,4 @@
+{runId:"run-01",steps:@table(name,ok,error)[
+read|true|null
+validate|false|"Missing field"
+]}

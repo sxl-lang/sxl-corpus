@@ -1,0 +1,4 @@
+{order:"ORD-2",returns:@table(sku,approved,reason)[
+"SKU-1"|true|Damaged
+"SKU-2"|false|"Outside window"
+]}

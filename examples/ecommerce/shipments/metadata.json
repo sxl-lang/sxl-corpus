@@ -1,0 +1,9 @@
+{
+  "id": "shipments",
+  "domain": "ecommerce",
+  "specVersion": "0.2",
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic example; AI-assisted; no live or personal data",
+  "question": "Which shipment has no tracking number?",
+  "answer": "S2"
+}

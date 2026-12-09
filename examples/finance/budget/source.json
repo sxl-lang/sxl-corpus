@@ -1,0 +1,16 @@
+{
+  "currency": "USD",
+  "period": "2026-11",
+  "lines": [
+    {
+      "category": "hosting",
+      "budgetCents": 5000,
+      "actualCents": 4200
+    },
+    {
+      "category": "software",
+      "budgetCents": 3000,
+      "actualCents": 3500
+    }
+  ]
+}

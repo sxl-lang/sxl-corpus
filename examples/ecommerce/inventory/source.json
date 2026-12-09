@@ -1,0 +1,12 @@
+[
+  {
+    "sku": "SKU-1",
+    "available": 0,
+    "reorderPoint": 5
+  },
+  {
+    "sku": "SKU-2",
+    "available": 12,
+    "reorderPoint": 4
+  }
+]

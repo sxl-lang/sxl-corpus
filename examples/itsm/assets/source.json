@@ -1,0 +1,12 @@
+[
+  {
+    "tag": "A-101",
+    "type": "laptop",
+    "assigned": true
+  },
+  {
+    "tag": "A-102",
+    "type": "monitor",
+    "assigned": false
+  }
+]
