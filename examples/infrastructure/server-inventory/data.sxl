@@ -1,0 +1,4 @@
+@table(hostname,cpu,ramGB,status)[
+web01|8|32|online
+db01|16|64|offline
+]

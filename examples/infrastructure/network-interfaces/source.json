@@ -1,0 +1,12 @@
+[
+  {
+    "name": "eth0",
+    "address": "192.0.2.10",
+    "up": true
+  },
+  {
+    "name": "eth1",
+    "address": null,
+    "up": false
+  }
+]

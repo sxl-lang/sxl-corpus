@@ -1,0 +1,12 @@
+[
+  {
+    "pid": 101,
+    "name": "nginx",
+    "memoryMB": 42
+  },
+  {
+    "pid": 202,
+    "name": "postgres",
+    "memoryMB": 256
+  }
+]

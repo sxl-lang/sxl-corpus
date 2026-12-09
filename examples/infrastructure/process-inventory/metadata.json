@@ -1,0 +1,9 @@
+{
+  "id": "process-inventory",
+  "domain": "infrastructure",
+  "specVersion": "0.2",
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic example; AI-assisted; no live system data",
+  "question": "Which process uses the most memory?",
+  "answer": "postgres"
+}

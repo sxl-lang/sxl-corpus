@@ -1,0 +1,4 @@
+@table(name,address,up)[
+eth0|"192.0.2.10"|true
+eth1|null|false
+]
