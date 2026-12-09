@@ -1,0 +1,4 @@
+{currency:USD,period:"2026-11",lines:@table(category,budgetCents,actualCents)[
+hosting|5000|4200
+software|3000|3500
+]}

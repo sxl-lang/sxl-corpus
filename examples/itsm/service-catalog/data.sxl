@@ -1,0 +1,4 @@
+@table(item,approval,days)[
+"VPN access"|true|2
+"Password reset"|false|0
+]

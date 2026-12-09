@@ -1,0 +1,4 @@
+@table(id,totalCents,paidCents)[
+"INV-1"|9000|9000
+"INV-2"|15000|5000
+]

@@ -1,0 +1,15 @@
+[
+  {
+    "id": "t1",
+    "state": "done",
+    "dependsOn": []
+  },
+  {
+    "id": "t2",
+    "state": "waiting",
+    "dependsOn": [
+      "t1",
+      "t3"
+    ]
+  }
+]

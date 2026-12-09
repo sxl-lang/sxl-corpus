@@ -1,0 +1,12 @@
+[
+  {
+    "id": "INV-1",
+    "totalCents": 9000,
+    "paidCents": 9000
+  },
+  {
+    "id": "INV-2",
+    "totalCents": 15000,
+    "paidCents": 5000
+  }
+]

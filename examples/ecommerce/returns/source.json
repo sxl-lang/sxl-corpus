@@ -1,0 +1,15 @@
+{
+  "order": "ORD-2",
+  "returns": [
+    {
+      "sku": "SKU-1",
+      "approved": true,
+      "reason": "Damaged"
+    },
+    {
+      "sku": "SKU-2",
+      "approved": false,
+      "reason": "Outside window"
+    }
+  ]
+}

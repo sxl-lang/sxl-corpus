@@ -1,0 +1,4 @@
+@table(id,text,source)[
+r1|"Inventory counts are daily."|manual
+r2|"Returns require a receipt."|policy
+]

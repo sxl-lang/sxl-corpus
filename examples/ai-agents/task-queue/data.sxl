@@ -1,0 +1,4 @@
+@table(id,state,dependsOn)[
+t1|done|[]
+t2|waiting|[t1,t3]
+]

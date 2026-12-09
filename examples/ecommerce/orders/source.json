@@ -1,0 +1,16 @@
+{
+  "id": "ORD-1",
+  "currency": "USD",
+  "lines": [
+    {
+      "sku": "SKU-1",
+      "quantity": 2,
+      "unitCents": 1200
+    },
+    {
+      "sku": "SKU-2",
+      "quantity": 1,
+      "unitCents": 800
+    }
+  ]
+}

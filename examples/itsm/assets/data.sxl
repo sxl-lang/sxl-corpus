@@ -1,0 +1,4 @@
+@table(tag,type,assigned)[
+"A-101"|laptop|true
+"A-102"|monitor|false
+]

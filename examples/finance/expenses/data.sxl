@@ -1,0 +1,4 @@
+@table(category,amountCents)[
+travel|4500
+supplies|1200
+]

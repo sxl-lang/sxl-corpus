@@ -1,0 +1,9 @@
+{
+  "id": "invoices",
+  "domain": "finance",
+  "specVersion": "0.2",
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic example; AI-assisted; no live or personal data",
+  "question": "What is the unpaid balance of INV-2 in cents?",
+  "answer": "10000"
+}

@@ -1,0 +1,12 @@
+[
+  {
+    "item": "VPN access",
+    "approval": true,
+    "days": 2
+  },
+  {
+    "item": "Password reset",
+    "approval": false,
+    "days": 0
+  }
+]

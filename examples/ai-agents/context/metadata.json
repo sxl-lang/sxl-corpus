@@ -1,0 +1,9 @@
+{
+  "id": "context",
+  "domain": "ai-agents",
+  "specVersion": "0.2",
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic example; AI-assisted; no live or personal data",
+  "question": "What timezone is recorded?",
+  "answer": "null"
+}

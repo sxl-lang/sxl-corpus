@@ -1,0 +1,4 @@
+{tool:lookup,ok:true,results:@table(id,score)[
+doc1|0.95
+doc2|0.72
+]}

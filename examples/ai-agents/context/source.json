@@ -1,0 +1,13 @@
+{
+  "session": "demo",
+  "facts": {
+    "locale": "en-US",
+    "timezone": null
+  },
+  "messages": [
+    {
+      "role": "user",
+      "text": "Summarize inventory."
+    }
+  ]
+}
