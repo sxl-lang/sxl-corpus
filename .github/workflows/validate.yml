@@ -20,6 +20,8 @@ jobs:
       - run: npm run generate && git diff --exit-code -- training
       - run: node scripts/generated.mjs --write
       - run: node scripts/generated.mjs
+      - run: node scripts/package-dataset.mjs
+      - run: cp dist/dataset/manifest.json /tmp/dataset-manifest.json && node scripts/package-dataset.mjs && cmp /tmp/dataset-manifest.json dist/dataset/manifest.json
       - uses: actions/upload-artifact@v4
         if: matrix.node == 22
         with:

@@ -1,0 +1,68 @@
+name: Publish Hugging Face dataset
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Push to Hugging Face (false builds a preview only)'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: huggingface-dataset
+  cancel-in-progress: false
+jobs:
+  package:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: npm ci --ignore-scripts
+      - run: npm test && npm run validate
+      - run: node scripts/generated.mjs --write && node scripts/generated.mjs
+      - run: dotnet run --project validation/Dotnet --configuration Release -- examples
+      - run: node scripts/package-dataset.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dataset-preview
+          path: dist/dataset
+  publish:
+    needs: package
+    if: github.ref == 'refs/heads/main' && inputs.publish
+    runs-on: ubuntu-latest
+    environment: huggingface
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dataset-preview
+          path: dataset
+      - name: Publish snapshot
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_DATASET: ${{ vars.HF_DATASET }}
+        run: |
+          set -euo pipefail
+          : "${HF_TOKEN:?Configure HF_TOKEN in the huggingface environment}"
+          : "${HF_DATASET:?Configure HF_DATASET in the huggingface environment}"
+          [[ "$HF_DATASET" =~ ^[A-Za-z0-9_-]+/[A-Za-z0-9_-]+$ ]]
+          export GIT_CONFIG_COUNT=1
+          export GIT_CONFIG_KEY_0=http.https://huggingface.co/.extraheader
+          export GIT_CONFIG_VALUE_0="Authorization: Bearer $HF_TOKEN"
+          git clone "https://huggingface.co/datasets/$HF_DATASET" target
+          mkdir -p target/data
+          cp dataset/data/train.jsonl target/data/train.jsonl
+          cp dataset/{README.md,LICENSE,manifest.json} target/
+          cd target
+          git config user.name "SXL Corpus Publisher"
+          git config user.email "actions@users.noreply.github.com"
+          git add README.md LICENSE manifest.json data/train.jsonl
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Publish SXL corpus from $GITHUB_SHA"
+          git push origin HEAD
