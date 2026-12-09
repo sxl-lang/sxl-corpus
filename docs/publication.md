@@ -8,3 +8,5 @@
 6. Verify the public dataset viewer, record count and license. The dataset is training-only; no independent evaluation split.
 
 Local packaging: npm ci --ignore-scripts; npm test; npm run validate; node scripts/package-dataset.mjs. Output is dist/dataset. No credentials are required to build. External publication is not verified until a real authenticated run succeeds.
+
+Git HTTPS authentication uses the scoped token as a password via an ephemeral host-specific credential helper. If push returns 401 or 403, verify token write scope and organization membership. Never enable shell tracing or print credentials.
