@@ -1,0 +1,4 @@
+@table(mount,totalGB,freeGB)[
+"/"|100|20
+"/data"|500|300
+]

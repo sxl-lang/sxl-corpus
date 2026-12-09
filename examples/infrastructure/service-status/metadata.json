@@ -1,0 +1,9 @@
+{
+  "id": "service-status",
+  "domain": "infrastructure",
+  "specVersion": "0.2",
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic example; AI-assisted; no live system data",
+  "question": "Which service is stopped?",
+  "answer": "backup"
+}

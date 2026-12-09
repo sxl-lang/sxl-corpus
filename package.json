@@ -1,0 +1,17 @@
+{
+  "name": "sxl-corpus",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "generate": "node scripts/corpus.mjs --write",
+    "validate": "node scripts/corpus.mjs"
+  },
+  "dependencies": {
+    "@sxl-lang/core": "0.2.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

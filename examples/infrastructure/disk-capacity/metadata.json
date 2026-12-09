@@ -1,0 +1,9 @@
+{
+  "id": "disk-capacity",
+  "domain": "infrastructure",
+  "specVersion": "0.2",
+  "license": "Apache-2.0",
+  "provenance": "Original synthetic example; AI-assisted; no live system data",
+  "question": "How many GB are free on /data?",
+  "answer": "300"
+}

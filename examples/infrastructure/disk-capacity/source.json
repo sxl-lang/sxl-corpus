@@ -1,0 +1,12 @@
+[
+  {
+    "mount": "/",
+    "totalGB": 100,
+    "freeGB": 20
+  },
+  {
+    "mount": "/data",
+    "totalGB": 500,
+    "freeGB": 300
+  }
+]

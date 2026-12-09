@@ -1,0 +1,10 @@
+[
+  {
+    "name": "sshd",
+    "running": true
+  },
+  {
+    "name": "backup",
+    "running": false
+  }
+]

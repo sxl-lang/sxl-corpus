@@ -1,0 +1,14 @@
+[
+  {
+    "hostname": "web01",
+    "cpu": 8,
+    "ramGB": 32,
+    "status": "online"
+  },
+  {
+    "hostname": "db01",
+    "cpu": 16,
+    "ramGB": 64,
+    "status": "offline"
+  }
+]
