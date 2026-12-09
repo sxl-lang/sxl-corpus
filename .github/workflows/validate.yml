@@ -18,11 +18,23 @@ jobs:
       - run: npm test
       - run: npm run validate
       - run: npm run generate && git diff --exit-code -- training
+      - run: node scripts/generated.mjs --write
+      - run: node scripts/generated.mjs
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 22
+        with:
+          name: generated-training
+          path: training/generated*
   dotnet:
+    needs: validate
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '8.0.x'
+      - uses: actions/download-artifact@v4
+        with:
+          name: generated-training
+          path: training
       - run: dotnet run --project validation/Dotnet --configuration Release -- examples

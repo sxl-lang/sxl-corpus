@@ -12,3 +12,17 @@ foreach (var file in Directory.EnumerateFiles(root, "data.sxl", SearchOption.All
 }
 if (count == 0) throw new Exception("No examples found");
 Console.WriteLine($"Validated {count} examples with independent .NET SDK");
+
+var generatedPath = "training/generated-fixtures.json";
+if (File.Exists(generatedPath))
+{
+    var fixtures = JsonNode.Parse(File.ReadAllText(generatedPath))!.AsArray();
+    if (fixtures.Count != 200) throw new Exception("Unexpected generated fixture count");
+    foreach (var fixture in fixtures)
+    {
+        var actual = SxlCodec.Parse(fixture!["sxl"]!.GetValue<string>());
+        if (!JsonNode.DeepEquals(actual, fixture["value"])) throw new Exception("Generated semantic mismatch");
+    }
+    Console.WriteLine($"Validated {fixtures.Count} generated fixtures");
+}
+else if (Environment.GetEnvironmentVariable("CI") == "true") throw new Exception("Missing generated fixtures");
