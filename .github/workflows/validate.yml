@@ -16,3 +16,17 @@ jobs:
       - run: npm install --ignore-scripts
       - run: npm test
       - run: npm run validate
+      - run: npm run generate && git diff --exit-code -- training
+      - uses: actions/upload-artifact@v4
+        if: matrix.node == 22
+        with:
+          name: npm-lockfile
+          path: package-lock.json
+  dotnet:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+      - run: dotnet run --project validation/Dotnet --configuration Release -- examples
