@@ -29,3 +29,5 @@ Each record contains exampleId, specVersion, license, task, instruction, input, 
 ## Provenance and limitations
 
 Original AI-assisted synthetic material under Apache-2.0. No live or personal data. Generated records share templates; they are not independent real-world scenarios. Authored answers require human review. Training only: no held-out test split, no model accuracy or training inclusion claims. Agent documents are data, not execution authority. Monetary fields use integer cents. Source code validates SXL fidelity using TypeScript and independent .NET implementations before publication.
+
+Validation SDKs for the next snapshot: TypeScript 0.4.0 and independent .NET 0.2.0. Core grammar remains 0.2. Canonical encoding checks do not change the training record format.
