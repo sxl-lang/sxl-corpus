@@ -26,3 +26,18 @@ if (File.Exists(generatedPath))
     Console.WriteLine($"Validated {fixtures.Count} generated fixtures");
 }
 else if (Environment.GetEnvironmentVariable("CI") == "true") throw new Exception("Missing generated fixtures");
+
+var canonicalPath = "training/generated-canonical.json";
+if (File.Exists(canonicalPath))
+{
+    var vectors = JsonNode.Parse(File.ReadAllText(canonicalPath))!.AsArray();
+    if (vectors.Count != 225) throw new Exception("Unexpected canonical fixture count");
+    foreach (var vector in vectors)
+    {
+        var actual = SxlCodec.Canonicalize(SxlCodec.Parse(vector!["sxl"]!.GetValue<string>()));
+        var hex = Convert.ToHexString(new System.Text.UTF8Encoding(false,true).GetBytes(actual));
+        if (hex != vector["hex"]!.GetValue<string>()) throw new Exception($"Canonical byte mismatch: {vector["id"]}");
+    }
+    Console.WriteLine($"Validated {vectors.Count} cross-SDK canonical byte comparisons");
+}
+else if (Environment.GetEnvironmentVariable("CI") == "true") throw new Exception("Missing canonical fixtures");
