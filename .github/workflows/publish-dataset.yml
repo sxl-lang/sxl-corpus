@@ -27,6 +27,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - run: npm test && npm run validate
       - run: node scripts/generated.mjs --write && node scripts/generated.mjs
+      - run: node scripts/canonical-check.mjs
       - run: dotnet run --project validation/Dotnet --configuration Release -- examples
       - run: node scripts/package-dataset.mjs
       - uses: actions/upload-artifact@v4

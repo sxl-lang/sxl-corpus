@@ -1,2 +1,4 @@
 # Validation
 Run npm ci --ignore-scripts, npm test, npm run validate and npm run generate. Generated training records must match the committed export byte for byte. Run dotnet run --project validation/Dotnet --configuration Release -- examples using .NET 8. The independent SDK checks every SXL document against its JSON source and its own round trip. Node tests include deterministic seeded cases (seed 123456789), malformed syntax and a corrupted corpus. Comprehension answers still require human review; these checks do not establish answer correctness. CI uses the committed npm lockfile and npm ci. Regenerate the lockfile with npm install --package-lock-only --ignore-scripts when changing dependencies.
+
+SDK baseline: @sxl-lang/core 0.4.0 and Sxl.Core 0.2.0. Canonical Profile 1 byte comparisons cover authored and generated valid documents; ordinary training serialization remains unchanged. Canonical checks supplement, not replace, upstream normative conformance.
