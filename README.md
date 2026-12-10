@@ -129,11 +129,11 @@ We particularly encourage:
 - Comparative evaluations
 - Educational material
 
-Contribution guidelines and automated validation tooling will be introduced as the corpus develops.
+See [contribution guidelines](CONTRIBUTING.md) and [automated validation](docs/validation.md).
 
 ## Project Status
 
-The SXL Corpus is in its initial development stage. Its structure, tooling, and datasets will evolve alongside the SXL specification.
+The corpus targets Core 0.2 and validates with TypeScript 0.4.0 and independent .NET 0.2.0. It contains 25 authored synthetic examples and 100 generated batches (675 training records). See the [dataset card](DATASET_CARD.md) and [published snapshots](https://huggingface.co/datasets/sxl-lang/sxl-corpus). Canonical Profile 1 is checked for interoperability, not substituted for compact training examples.
 
 ## License
 
