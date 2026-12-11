@@ -9,7 +9,7 @@
     "validate": "node scripts/corpus.mjs"
   },
   "dependencies": {
-    "@sxl-lang/core": "0.5.0"
+    "@sxl-lang/core": "0.5.1"
   },
   "engines": {
     "node": ">=22"
