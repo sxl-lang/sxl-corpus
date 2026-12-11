@@ -110,7 +110,7 @@ Benchmark results must be reproducible and include unfavorable findings.
 
 | Project | Description |
 |---|---|
-| [sxl](https://github.com/sxl-lang/sxl) | Official specification and TypeScript implementation |
+| [sxl](https://github.com/sxl-lang/sxl) | Official specification and research |
 | [sxl-dotnet](https://github.com/sxl-lang/sxl-dotnet) | Independent .NET implementation |
 | [sxl-powershell](https://github.com/sxl-lang/sxl-powershell) | PowerShell integration |
 | sxl-corpus | Examples, datasets, and AI learning resources |
@@ -133,7 +133,7 @@ See [contribution guidelines](CONTRIBUTING.md) and [automated validation](docs/v
 
 ## Project Status
 
-The corpus targets Core 0.2 and validates with TypeScript 0.4.0 and independent .NET 0.2.0. It contains 25 authored synthetic examples and 100 generated batches (675 training records). See the [dataset card](DATASET_CARD.md) and [published snapshots](https://huggingface.co/datasets/sxl-lang/sxl-corpus). Canonical Profile 1 is checked for interoperability, not substituted for compact training examples.
+The historical training export targets Core 0.2 and is validated with TypeScript 0.5.0 and independent .NET 0.3.0. Separate Core 0.3 native examples are in [native-examples](native-examples/records.json). It contains 25 authored synthetic examples and 100 generated batches (675 training records). See the [dataset card](DATASET_CARD.md) and [published snapshots](https://huggingface.co/datasets/sxl-lang/sxl-corpus). Canonical Profile 1 is checked for interoperability, not substituted for compact training examples.
 
 ## License
 
@@ -144,3 +144,5 @@ Individual datasets may have separate licensing requirements, documented in thei
 ## Mission
 
 Make SXL a language that humans and intelligent systems can reliably understand, generate, exchange, and use.
+
+Native examples are separately versioned synthetic educational records with explicit canonical expectations and comprehension answers. They are not included in the historical 675-record training export or published snapshots. Native JSON export must reject by default; string projection is lossy. Both SDKs check native canonical fidelity and round trips. No new dataset publication is authorized.

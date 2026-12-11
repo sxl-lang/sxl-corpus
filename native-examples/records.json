@@ -1,0 +1,42 @@
+[
+  {
+    "id": "finance/invoice",
+    "sxl": "{invoice:@int(9007199254740993),due:@date(\"2027-01-15\"),amount:@decimal(1250.500)}",
+    "canonical": "{amount:@decimal(1250.5),due:@date(\"2027-01-15\"),invoice:@int(9007199254740993)}",
+    "question": "What is the exact invoice identifier?",
+    "answer": "9007199254740993",
+    "specVersion": "0.3",
+    "license": "Apache-2.0",
+    "provenance": "Synthetic authored example; no real customer data."
+  },
+  {
+    "id": "itsm/incident",
+    "sxl": "{opened:@timestamp(\"2026-12-10T09:30:00-05:00\"),id:@int(12345678901234567890)}",
+    "canonical": "{id:@int(12345678901234567890),opened:@timestamp(\"2026-12-10T14:30:00Z\")}",
+    "question": "When was the incident opened in UTC?",
+    "answer": "2026-12-10T14:30:00Z",
+    "specVersion": "0.3",
+    "license": "Apache-2.0",
+    "provenance": "Synthetic authored example; no real customer data."
+  },
+  {
+    "id": "infrastructure/assets",
+    "sxl": "@table(id:int,installed:date?,cost:decimal)[\n1|2024-01-15|125.50\n2|null|240.75\n]",
+    "canonical": "[{cost:@decimal(125.5),id:@int(1),installed:@date(\"2024-01-15\")},{cost:@decimal(240.75),id:@int(2),installed:null}]",
+    "question": "Which asset has an unknown installation date?",
+    "answer": "2",
+    "specVersion": "0.3",
+    "license": "Apache-2.0",
+    "provenance": "Synthetic authored example; no real customer data."
+  },
+  {
+    "id": "finance/measurements",
+    "sxl": "@array(decimal?)[12.50,null,18.99]",
+    "canonical": "[@decimal(12.5),null,@decimal(18.99)]",
+    "question": "Which measurement is missing?",
+    "answer": "The second measurement.",
+    "specVersion": "0.3",
+    "license": "Apache-2.0",
+    "provenance": "Synthetic authored example; no real customer data."
+  }
+]

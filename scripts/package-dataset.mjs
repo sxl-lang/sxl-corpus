@@ -12,7 +12,7 @@ const sourceCommit=execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).tr
 const data=rows.map(r=>JSON.stringify(r)).join('\n')+'\n';
 const counts={};
 for(const r of rows) counts[r.task]=(counts[r.task]??0)+1;
-const manifest={formatVersion:1,sourceCommit,specVersion:'0.2',validationSdkVersions:{typescript:'0.4.0',dotnet:'0.2.0'},license:'Apache-2.0',split:'train',records:rows.length,authored:authored.length,generated:generated.length,tasks:counts,sha256:createHash('sha256').update(data).digest('hex')};
+const manifest={formatVersion:1,sourceCommit,specVersion:'0.2',validationSdkVersions:{typescript:'0.5.0',dotnet:'0.3.0'},license:'Apache-2.0',split:'train',records:rows.length,authored:authored.length,generated:generated.length,tasks:counts,sha256:createHash('sha256').update(data).digest('hex')};
 mkdirSync('dist/dataset/data',{recursive:true});
 writeFileSync('dist/dataset/data/train.jsonl',data);
 writeFileSync('dist/dataset/manifest.json',JSON.stringify(manifest,null,2)+'\n');
