@@ -134,7 +134,7 @@ See [contribution guidelines](CONTRIBUTING.md) and [automated validation](docs/v
 
 ## Project Status
 
-The historical training export targets Core 0.2 and is validated with TypeScript 0.5.0 and independent .NET 0.3.0. Separate Core 0.3 native examples are in [native-examples](native-examples/records.json). The historical export contains 25 authored synthetic examples and 100 generated batches (675 training records); the four native records are separate. See the [dataset card](DATASET_CARD.md) and [published snapshots](https://huggingface.co/datasets/sxl-lang/sxl-corpus). Canonical Profile 1 is checked for interoperability, not substituted for compact training examples.
+The historical training export targets Core 0.2 and is validated with TypeScript 0.5.1 and independent .NET 0.3.0. Separate Core 0.3 native examples are in [native-examples](native-examples/records.json). The historical export contains 25 authored synthetic examples and 100 generated batches (675 training records); the four native records are separate. See the [dataset card](DATASET_CARD.md) and [published snapshots](https://huggingface.co/datasets/sxl-lang/sxl-corpus). Canonical Profile 1 is checked for interoperability, not substituted for compact training examples.
 
 ## License
 
