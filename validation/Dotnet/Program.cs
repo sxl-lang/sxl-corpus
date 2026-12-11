@@ -41,3 +41,17 @@ if (File.Exists(canonicalPath))
     Console.WriteLine($"Validated {vectors.Count} cross-SDK canonical byte comparisons");
 }
 else if (Environment.GetEnvironmentVariable("CI") == "true") throw new Exception("Missing canonical fixtures");
+
+var native = JsonNode.Parse(File.ReadAllText("native-examples/records.json"))!.AsArray();
+if (native.Count != 4) throw new Exception("Unexpected native example count");
+foreach (var row in native)
+{
+    var value = SxlCodec.Parse(row!["sxl"]!.GetValue<string>());
+    var expected = row["canonical"]!.GetValue<string>();
+    if (SxlCodec.Canonicalize(value, SxlCodec.NativeCanonicalProfile) != expected ||
+        SxlCodec.Canonicalize(SxlCodec.Parse(SxlCodec.Stringify(value)), SxlCodec.NativeCanonicalProfile) != expected)
+        throw new Exception("Native fidelity mismatch: " + row["id"]);
+    try { SxlCodec.ToJson(value); throw new Exception("Native JSON export unexpectedly succeeded"); }
+    catch (SxlNativeJsonException) { }
+}
+Console.WriteLine($"Validated {native.Count} native examples");
