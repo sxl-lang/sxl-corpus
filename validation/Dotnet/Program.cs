@@ -4,10 +4,10 @@ var root = args.Length == 1 ? args[0] : "examples";
 var count = 0;
 foreach (var file in Directory.EnumerateFiles(root, "data.sxl", SearchOption.AllDirectories).OrderBy(x => x, StringComparer.Ordinal))
 {
-    var source = JsonNode.Parse(File.ReadAllText(Path.Combine(Path.GetDirectoryName(file)!, "source.json")));
+    var source = SxlCodec.FromJson(File.ReadAllText(Path.Combine(Path.GetDirectoryName(file)!, "source.json")));
     var actual = SxlCodec.Parse(File.ReadAllText(file));
-    if (!JsonNode.DeepEquals(source, actual)) throw new Exception($"Semantic mismatch: {file}");
-    if (!JsonNode.DeepEquals(source, SxlCodec.Parse(SxlCodec.Stringify(actual)))) throw new Exception($"Round trip mismatch: {file}");
+    if (!source.SemanticEquals(actual)) throw new Exception($"Semantic mismatch: {file}");
+    if (!source.SemanticEquals(SxlCodec.Parse(SxlCodec.Stringify(actual)))) throw new Exception($"Round trip mismatch: {file}");
     count++;
 }
 if (count == 0) throw new Exception("No examples found");
@@ -21,7 +21,7 @@ if (File.Exists(generatedPath))
     foreach (var fixture in fixtures)
     {
         var actual = SxlCodec.Parse(fixture!["sxl"]!.GetValue<string>());
-        if (!JsonNode.DeepEquals(actual, fixture["value"])) throw new Exception("Generated semantic mismatch");
+        if (!actual.SemanticEquals(SxlCodec.FromJson(fixture["value"]?.ToJsonString() ?? "null"))) throw new Exception("Generated semantic mismatch");
     }
     Console.WriteLine($"Validated {fixtures.Count} generated fixtures");
 }
